@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Products | North Star Bakery
+</title>
+<link rel="stylesheet" href="style.css?v=4.1">
+<script src="script.js?v=4.1" defer>
+</script>
+</head>
+<body><a class="skip" href="#main">Skip to main content</a>
+<header>
+<div class="head"><a class="brand" href="index.html?v=4.1"><img src="media/bakery-logo_c.png" alt="North Star Bakery logo"><span>North Star Bakery</span></a>
+<nav aria-label="Main navigation">
+<ul class="nav">
+<li><a href="index.html?v=4.1">Home</a>
+</li>
+<li><a href="products.html?v=4.1" aria-current="page">Products</a>
+</li>
+<li><a href="about.html?v=4.1">About Us</a>
+</li>
+<li><a href="contact.html?v=4.1">Contact & Preorders</a>
+</li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<h1>Our breads, pastries and cakes
+</h1>
+<p class="soft">Find a fresh treat for your morning or next celebration. Prices are estimates; contact us for special orders.
+</p>
+<section class="favorites-panel" aria-labelledby="favorites-heading">
+  <div>
+    <h2 id="favorites-heading">Your bakery favorites</h2>
+    <p class="favorites-help">Save products you like and use your list to plan a preorder.</p>
+    <ul id="favorite-list" class="favorite-list" aria-label="Saved favorite products"></ul>
+    <p id="favorites-empty">No favorites yet. Choose Save favorite on a product below.</p>
+    <p id="favorites-status" class="favorites-status" role="status" aria-live="polite"></p>
+  </div>
+  <div class="favorites-actions">
+    <a id="favorites-preorder" class="button" href="contact.html?favorites=1&amp;v=4.1" hidden>Use favorites in preorder</a>
+    <button id="clear-favorites" class="secondary" type="button" hidden>Clear favorites</button>
+  </div>
+</section>
+<div class="filter" role="group" aria-label="Filter bakery products">
+<button type="button" data-filter="all" aria-pressed="true">All products
+</button>
+<button type="button" data-filter="bread" aria-pressed="false">Breads
+</button>
+<button type="button" data-filter="pastry" aria-pressed="false">Pastries
+</button>
+<button type="button" data-filter="cake" aria-pressed="false">Cakes
+</button>
+</div>
+<p id="filter-status" class="filter-status" role="status">Showing all 3 categories.
+</p>
+<div class="grid" id="product-grid">
+<article class="card" data-category="bread"><img src="media/bakery-bread_c.png" alt="Assorted artisan loaves in the bakery display">
+<div class="card-body">
+<h2>Artisan breads
+</h2>
+<p>Sourdough and country bread, baked fresh.
+</p>
+<p class="price">$6–$12 per loaf
+</p>
+<button type="button" class="favorite-button secondary" data-favorite="bread" aria-label="Save favorite: Artisan breads">Save favorite</button>
+<a href="contact.html?v=4.1">Request a preorder</a>
+</div>
+</article>
+<article class="card" data-category="pastry"><img src="media/bakery-feature-small_c.png" alt="Assorted cookies">
+<div class="card-body">
+<h2>Pastries
+</h2>
+<p>Croissants, cookies, muffins and seasonal treats.
+</p>
+<p class="price">$3–$6 each
+</p>
+<button type="button" class="favorite-button secondary" data-favorite="pastry" aria-label="Save favorite: Pastries">Save favorite</button>
+<a href="contact.html?v=4.1">Request a preorder</a>
+</div>
+</article>
+<article class="card" data-category="cake">
+<div class="card-body">
+<h2>Celebration cakes
+</h2>
+<p>Handmade cakes for birthdays and gatherings.
+</p>
+<p class="price">$30–$65
+</p>
+<button type="button" class="favorite-button secondary" data-favorite="cake" aria-label="Save favorite: Celebration cakes">Save favorite</button>
+<a href="contact.html?v=4.1">Ask about a custom order</a>
+</div>
+</article>
+</div>
+<section class="section">
+<h2>Our signature loaf
+</h2>
+<figure class="signature"><img src="media/bakery-signature-loaf_c.png" alt="Rustic, flour-dusted Signature Loaf in a cloth"><figcaption>Signature Loaf: our handmade artisan bread, perfect for sharing at the family table.</figcaption>
+</figure>
+</section>
+</main>
+<footer>
+<div class="foot">
+<p>© 2026 North Star Bakery
+</p>
+<p>123 Main Street · Tue–Sat, 7 a.m.–3 p.m.
+</p>
+</div>
+</footer>
+</body>
+</html>

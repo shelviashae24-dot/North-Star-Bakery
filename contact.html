@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact and Preorders | North Star Bakery
+</title>
+<link rel="stylesheet" href="style.css?v=4.1">
+<script src="script.js?v=4.1" defer>
+</script>
+</head>
+<body><a class="skip" href="#main">Skip to main content</a>
+<header>
+<div class="head"><a class="brand" href="index.html?v=4.1"><img src="media/bakery-logo_c.png" alt="North Star Bakery logo"><span>North Star Bakery</span></a>
+<nav aria-label="Main navigation">
+<ul class="nav">
+<li><a href="index.html?v=4.1">Home</a>
+</li>
+<li><a href="products.html?v=4.1">Products</a>
+</li>
+<li><a href="about.html?v=4.1">About Us</a>
+</li>
+<li><a href="contact.html?v=4.1" aria-current="page">Contact & Preorders</a>
+</li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<h1>Contact and preorder requests
+</h1>
+<div class="contact-layout">
+<aside class="panel">
+<h2>Visit North Star Bakery
+</h2><address>123 Main Street</address>
+<p>Tuesday–Saturday, 7 a.m.–3 p.m.<br>Sunday and Monday: Closed.
+</p>
+<h3>Plan your pickup
+</h3>
+<p>Tell us what you would like to order and your requested date. Special orders and availability need bakery confirmation.
+</p>
+</aside>
+<section class="panel">
+<h2>Send a request
+</h2>
+<p>This is a demo form. Requests are saved on this device only and are not sent to the bakery. Required fields are marked.
+</p>
+<section id="contact-favorites" class="contact-favorites" aria-labelledby="contact-favorites-heading" hidden>
+  <h3 id="contact-favorites-heading">Saved bakery favorites</h3>
+  <p>These favorites were remembered from the Products page on this device.</p>
+  <ul id="contact-favorite-list" class="favorite-list" aria-label="Remembered favorites"></ul>
+  <button type="button" class="secondary" id="add-favorites-to-request">Add favorites to item details</button>
+  <p id="contact-favorites-status" class="favorites-status" role="status" aria-live="polite"></p>
+</section>
+<form id="request-form" novalidate>
+<fieldset>
+<legend>Your contact information
+</legend>
+<div class="form-grid">
+<div class="field">
+<label for="name">Full name (required)
+</label>
+<input id="name" name="name" autocomplete="name" maxlength="80" required aria-describedby="name-error">
+<p class="error" id="name-error">
+</p>
+</div>
+<div class="field">
+<label for="email">Email (required)
+</label>
+<input type="email" id="email" name="email" autocomplete="email" maxlength="254" required aria-describedby="email-error">
+<p class="error" id="email-error">
+</p>
+</div>
+</div>
+</fieldset>
+<fieldset>
+<legend>Your request details
+</legend>
+<div class="form-grid">
+<div class="field">
+<label for="request">Request type (required)
+</label>
+<select id="request" name="request" required aria-describedby="request-error">
+<option value="">Choose a request type
+</option>
+<option value="preorder">Preorder
+</option>
+<option value="question">General question
+</option>
+</select>
+<p class="error" id="request-error">
+</p>
+</div>
+<div class="field">
+<label for="pickup">Requested pickup date (required for preorders)
+</label>
+<input type="date" id="pickup" name="pickup" aria-describedby="pickup-error">
+<p class="error" id="pickup-error">
+</p>
+</div>
+</div>
+<div class="field">
+<label for="details">Item details or question (required)
+</label>
+<textarea id="details" name="details" rows="4" maxlength="500" required aria-describedby="details-help details-error">
+</textarea>
+<small id="details-help">Please enter at least 10 characters (up to 500).</small>
+<p class="error" id="details-error">
+</p>
+</div>
+<div class="field">
+<label for="allergies">Allergy notes (optional)
+</label>
+<textarea id="allergies" name="allergies" rows="2" maxlength="250" aria-describedby="allergies-error">
+</textarea>
+<p class="error" id="allergies-error"></p>
+</div>
+</fieldset>
+<button type="submit">Save request
+</button>
+<p id="form-status" role="status" aria-live="polite" class="status">
+</p>
+</form>
+<section class="saved" aria-labelledby="saved-title">
+<h3 id="saved-title">Saved requests on this device
+</h3>
+<ul id="saved-requests">
+</ul>
+<p id="empty-saved">No saved requests yet.
+</p>
+<button type="button" id="clear-saved" class="secondary" hidden>Clear saved requests
+</button>
+</section>
+</section>
+</div>
+</main>
+<footer>
+<div class="foot">
+<p>© 2026 North Star Bakery
+</p>
+<p>123 Main Street · Tue–Sat, 7 a.m.–3 p.m.
+</p>
+</div>
+</footer>
+</body>
+</html>

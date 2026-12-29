@@ -1,0 +1,366 @@
+/* North Star Bakery | Touchstone 3
+   Shared visual design system: four brand colors, two font families.
+   Base styles are mobile first; larger-screen layouts appear at the end. */
+:root {
+  --cream: #FFF8F0;
+  --brown: #6B3E26;
+  --peach: #D88C5A;
+  --charcoal: #2F2A26;
+  --heading-font: Georgia, serif;
+  --body-font: Arial, sans-serif;
+  --radius: 0.75rem;
+  --line: 1px solid rgba(107, 62, 38, .28);
+  --space: 1rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--cream);
+  color: var(--charcoal);
+  font: 1rem/1.65 var(--body-font);
+}
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: var(--brown); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--charcoal);
+  outline-offset: 3px;
+}
+h1, h2, h3 {
+  color: var(--brown);
+  font-family: var(--heading-font);
+  line-height: 1.17;
+  margin: 0 0 .6em;
+}
+h1 { font-size: clamp(2.25rem, 5.2vw, 4rem); letter-spacing: -.035em; }
+h2 { font-size: clamp(1.55rem, 3vw, 2.15rem); letter-spacing: -.02em; }
+h3 { font-size: 1.25rem; }
+p { margin: 0 0 1em; }
+address { font-style: normal; }
+[hidden] { display: none !important; }
+
+.skip {
+  position: absolute; left: 1rem; top: -10rem;
+  z-index: 2; padding: .75rem; background: var(--cream);
+}
+.skip:focus { top: 1rem; }
+
+/* Shared navigation and page frame */
+header { border-bottom: var(--line); }
+.head {
+  max-width: 75rem;
+  margin: 0 auto;
+  padding: .85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: .8rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  color: var(--brown);
+  font: bold 1.2rem/1.2 var(--heading-font);
+  text-decoration: none;
+}
+.brand img { width: 3.8rem; height: auto; }
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  align-items: center;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.nav a {
+  display: block;
+  text-decoration: none;
+  color: var(--brown);
+  font-size: .95rem;
+  font-weight: bold;
+  padding: .55rem .75rem;
+  border-radius: .4rem;
+}
+.nav a:hover { background: rgba(216, 140, 90, .24); }
+.nav a[aria-current="page"] {
+  background: var(--brown);
+  color: var(--cream);
+}
+.wrap {
+  width: 100%;
+  max-width: 75rem;
+  flex: 1;
+  margin: 0 auto;
+  padding: 1.8rem 1rem 3rem;
+}
+.section { padding: 2rem 0; border-top: var(--line); }
+.wrap > .section:last-child { padding-bottom: 0; }
+
+footer {
+  background: var(--brown);
+  color: var(--cream);
+  padding: 1.4rem 1rem;
+}
+footer .foot {
+  margin: auto;
+  max-width: 69rem;
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+}
+footer p { margin: 0; font-size: .9rem; }
+footer a { color: var(--cream); }
+
+/* Home and about: stacked base layout, side-by-side on wider screens */
+.hero, .feature-info, .story, .signature, .contact-layout, .form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.hero { padding: .4rem 0 2rem; }
+.hero > div, .hero picture, .story > * { min-width: 0; }
+.hero p:not(.eyebrow) { font-size: 1.1rem; max-width: 43ch; }
+.hero picture { display: block; }
+.hero picture img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+.eyebrow {
+  color: var(--brown);
+  font-size: .82rem;
+  letter-spacing: .1em;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: .8rem;
+}
+.notice {
+  background: var(--peach);
+  color: var(--charcoal);
+  border-radius: var(--radius);
+  padding: 1.35rem;
+}
+.notice h2, .notice a { color: var(--charcoal); }
+.story img { width: 100%; border-radius: var(--radius); }
+video {
+  width: 100%;
+  border-radius: var(--radius);
+  background: var(--charcoal);
+}
+
+/* Repeated controls, links and product cards */
+.button, button {
+  display: inline-block;
+  font: bold 1rem/1.35 var(--body-font);
+  text-align: center;
+  cursor: pointer;
+  padding: .8rem 1.15rem;
+  background: var(--brown);
+  color: var(--cream);
+  border: 2px solid var(--brown);
+  border-radius: .4rem;
+  text-decoration: none;
+}
+.button:hover, button:hover { background: var(--charcoal); border-color: var(--charcoal); }
+.button.secondary, button.secondary { background: transparent; color: var(--brown); }
+.button.secondary:hover, button.secondary:hover {
+  background: var(--peach); color: var(--charcoal); border-color: var(--brown);
+}
+.actions { display: flex; flex-direction: column; gap: .6rem; }
+.soft { max-width: 68ch; }
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin: 1.5rem 0 .75rem;
+}
+.filter button {
+  background: transparent;
+  color: var(--brown);
+  padding: .6rem .8rem;
+  border: var(--line);
+}
+.filter button:hover { background: rgba(216, 140, 90, .24); }
+.filter button[aria-pressed="true"] { background: var(--brown); color: var(--cream); border-color: var(--brown); }
+.filter-status { font-size: .95rem; }
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.card img {
+  width: 100%;
+  aspect-ratio: 5/3;
+  object-fit: cover;
+}
+.card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.25rem;
+}
+.card-body h2 { font-size: 1.6rem; }
+.card-body a { margin-top: auto; font-weight: bold; }
+.card[data-category="cake"] { background: rgba(216, 140, 90, .19); }
+.price { color: var(--brown); font-size: 1.12rem; font-weight: bold; }
+.signature { margin: 0; }
+.signature img { width: 100%; max-width: 24rem; border-radius: var(--radius); }
+.signature figcaption { font-size: 1.05rem; }
+
+/* Form elements use the same type, spacing, and colors as the rest of the site. */
+.panel {
+  min-width: 0;
+  border: var(--line);
+  border-radius: var(--radius);
+  padding: 1.15rem;
+}
+aside.panel { background: rgba(216, 140, 90, .2); }
+fieldset {
+  border: var(--line); border-radius: .5rem;
+  padding: 1rem; margin: 0 0 1.2rem; min-width: 0;
+}
+legend { font: bold 1.1rem var(--heading-font); color: var(--brown); padding: 0 .4rem; }
+.form-grid { gap: 0; }
+.field { min-width: 0; margin-bottom: 1rem; }
+label { display: block; font-weight: bold; margin-bottom: .3rem; }
+input, select, textarea {
+  width: 100%; max-width: 100%; min-width: 0;
+  padding: .7rem;
+  font: inherit;
+  color: var(--charcoal);
+  background: var(--cream);
+  border: 1px solid var(--brown);
+  border-radius: .3rem;
+}
+textarea { resize: vertical; }
+small, .error { font-size: .9rem; }
+.error, .status { font-weight: bold; color: var(--brown); margin: .3rem 0 0; }
+.error:empty, .status:empty { display: none; }
+[aria-invalid="true"] { border: 2px solid var(--brown); }
+.status { margin-top: 1rem; }
+.status.error-status { text-decoration: underline; }
+.saved { margin-top: 1.5rem; padding-top: 1.5rem; border-top: var(--line); }
+.saved ul { overflow-wrap: anywhere; padding-left: 1.25rem; }
+
+/* Tablet and desktop layouts: Flexbox, larger padding and adaptable columns. */
+@media (min-width: 48rem) {
+  .head { padding: 1.15rem 2rem; }
+  .wrap { padding: 2.7rem 2rem 4rem; }
+  .actions { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .hero, .feature-info, .story, .signature { flex-direction: row; align-items: center; gap: 2rem; }
+  .hero { padding: .5rem 0 2.5rem; }
+  .hero > div { flex: 1 1 46%; }
+  .hero picture { flex: 1 1 54%; }
+  .hero picture img { aspect-ratio: 3/2; }
+  .feature-info > div, .story > * { flex: 1 1 0; }
+  .story img, .story video { width: 48%; }
+  .feature-info { align-items: stretch; }
+  .notice { padding: 1.6rem; }
+  .section { padding: 2.5rem 0; }
+  .grid { flex-direction: row; flex-wrap: wrap; gap: 1.25rem; }
+  .card { flex: 0 1 calc((100% - 1.25rem) / 2); }
+  .signature img { width: min(40%, 20rem); }
+  .signature figcaption { flex: 1; }
+  .contact-layout { flex-direction: row; align-items: flex-start; gap: 1.5rem; }
+  .contact-layout aside { flex: 1; }
+  .contact-layout > section { flex: 2; }
+  .panel { padding: 1.4rem; }
+  footer .foot { flex-direction: row; justify-content: space-between; align-items: center; }
+}
+@media (min-width: 64rem) {
+  .head { flex-direction: row; align-items: center; justify-content: space-between; }
+  .brand img { width: 4.5rem; }
+  .wrap { padding: 3rem 2rem 4.5rem; }
+  .hero { gap: 3rem; }
+  .hero picture img { aspect-ratio: 2/1; }
+  .grid { gap: 1.5rem; }
+  .card { flex-basis: calc((100% - 3rem) / 3); }
+  .form-grid { flex-direction: row; gap: 1rem; }
+  .form-grid .field { flex: 1 1 0; }
+  .panel { padding: 1.6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* A text-only custom-order card stays balanced without inventing a cake photo. */
+.card[data-category="cake"] .card-body { justify-content: center; }
+.card[data-category="cake"] .card-body a { margin-top: .5rem; }
+
+/* Touchstone 4: favorites and inline form feedback.
+   Extend the existing four-color and two-font visual system. */
+.favorites-panel {
+  display: flex;
+  flex-direction: column;
+  gap: .85rem;
+  align-items: flex-start;
+  margin: 1.4rem 0 1rem;
+  padding: 1.15rem;
+  border: var(--line);
+  border-radius: var(--radius);
+  background: rgba(216, 140, 90, .18);
+}
+.favorites-panel h2 { font-size: 1.6rem; margin-bottom: .3rem; }
+.favorites-help { margin-bottom: .5rem; }
+.favorites-panel p:last-child, .contact-favorites p:last-child { margin-bottom: 0; }
+.favorite-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  list-style: none;
+  padding: 0;
+  margin: .6rem 0;
+}
+.favorite-list:empty { display: none; }
+.favorite-list li {
+  padding: .36rem .65rem;
+  border-radius: .35rem;
+  background: var(--cream);
+  color: var(--brown);
+  border: var(--line);
+  font-size: .95rem;
+  font-weight: bold;
+}
+.favorites-actions { display: flex; flex-direction: column; gap: .5rem; width: 100%; }
+.favorites-actions:empty { display: none; }
+.favorites-status { font-size: .95rem; color: var(--brown); font-weight: bold; }
+.favorites-status:empty { display: none; }
+.favorite-button { width: 100%; margin: 0 0 .85rem; }
+.favorite-button.is-saved { background: var(--brown); color: var(--cream); }
+.card-body .favorite-button + a { margin-top: auto; }
+.contact-favorites {
+  padding: 1rem;
+  margin: 1rem 0 1.25rem;
+  border: var(--line);
+  border-radius: .5rem;
+  background: rgba(216, 140, 90, .18);
+}
+.contact-favorites h3 { margin-bottom: .4rem; }
+.contact-favorites p { margin-bottom: .5rem; }
+.contact-favorites button { margin: .25rem 0; }
+#details-help { display: block; margin-top: .3rem; }
+.field .error { padding-left: .65rem; border-left: 3px solid var(--brown); }
+.field [aria-invalid="true"] { background: rgba(216, 140, 90, .13); }
+
+@media (min-width: 48rem) {
+  .favorites-panel { flex-direction: row; align-items: center; justify-content: space-between; padding: 1.25rem 1.5rem; }
+  .favorites-panel > div:first-child { flex: 1; min-width: 0; }
+  .favorites-actions { width: auto; flex-shrink: 0; align-items: stretch; }
+}
